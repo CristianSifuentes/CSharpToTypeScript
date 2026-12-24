@@ -70,3 +70,77 @@ mi-proyecto-ts/
 └── dist/
     └── index.js     ← lo que ejecuta Node (ignorado en .gitignore)
 ```
+
+## Mapa mental: C# → TypeScript
+
+Se amplía con cada tema que se replica. Tema 1: interfaces y clases (`csharwarroom_/Program.cs` → `src/index.ts`).
+
+```mermaid
+mindmap
+  root((C# → TypeScript))
+    Interfaces
+      Estructurales: basta la forma
+      Se borran al compilar
+      Heredar de otra: sí, extends
+      Herencia múltiple: sí
+      Métodos por defecto: no
+      Ocultar con new: no
+    Clases
+      Herencia simple: sí, extends
+      Clase abstracta: sí
+      Propiedad abstracta: sí, get y set
+      sealed: no
+      static class: no, módulo
+      Todo método es virtual
+      Ocultar con new: no
+    Memoria
+      Todo objeto en el heap
+      Recolector de basura
+      using con Symbol.dispose
+    Tipos
+      int y decimal: no, number
+      NotImplementedException: throw Error
+```
+
+### Interfaces
+
+| Concepto | C# | TypeScript |
+|---|---|---|
+| Declarar | `interface` | `interface` |
+| Cómo se cumple | declarándola (nominal) | teniendo la forma (estructural) |
+| Existe en ejecución | sí | no, se borra |
+| Heredar de otra | `: Base` | `extends Base` |
+| Heredar de varias | sí | sí |
+| Métodos con cuerpo por defecto | sí (C# 8) | no |
+| Ocultar un miembro con `new` | sí | no: el tipo debe ser compatible (TS2430) |
+| Pública que hereda de una privada | error | se permite |
+| Herencia cíclica | error | error (TS2310) |
+
+### Clases
+
+| Concepto | C# | TypeScript |
+|---|---|---|
+| Clase | `class` | `class` |
+| Herencia de clases | simple | simple (`extends`) |
+| Clase abstracta | `abstract class` | `abstract class` |
+| Propiedad abstracta `{ get; set; }` | sí | sí: `abstract get` / `abstract set` |
+| Inicializar una propiedad abstracta | error CS8050 | error TS1267 |
+| Llamar a una clase sin `new` | error CS1955 | error TS2348 |
+| Instanciar una clase abstracta | error | error TS2511 (solo al compilar) |
+| `sealed` | sí | no |
+| `static class` | sí | no: un módulo |
+| `virtual` | opcional | todo método lo es |
+| `override` | sí | sí (obligatorio con `noImplicitOverride`) |
+| Constructores | varios, no se heredan | uno solo; si falta, se usa el de la base |
+| `override ToString()` | sí | `toString()` |
+| Igualdad | por referencia | por referencia |
+| `NotImplementedException` | sí | `throw new Error(...)` |
+
+### Memoria
+
+| Concepto | C# | TypeScript |
+|---|---|---|
+| Dónde vive un objeto | clase en el heap, struct en el stack | todo en el heap |
+| Quién libera | Garbage Collector | recolector del motor (V8) |
+| Recursos externos | `IDisposable` / `using` | `using` + `Symbol.dispose` |
+| `int` / `decimal` | sí | no: `number` (double de 64 bits) |
