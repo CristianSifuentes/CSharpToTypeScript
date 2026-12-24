@@ -1,0 +1,171 @@
+# ╔══════════════════════════════════════════════════════════════════════╗
+# ║  CSharpToTypeScript · .gitignore                                       ║
+# ║  TypeScript 7 (nativo) · Node 26 · Bun · Deno · Vite, más los          ║
+# ║  originales de C# (.NET 11) que se comparan en este repo.              ║
+# ║  Regla: se versionan el código y los lockfiles; nunca lo que se        ║
+# ║  genera, se descarga o es secreto.                                     ║
+# ╚══════════════════════════════════════════════════════════════════════╝
+
+# ─── Dependencias ────────────────────────────────────────────────────────
+node_modules/
+jspm_packages/
+web_modules/
+bower_components/
+
+# pnpm
+.pnpm-store/
+.pnpm-debug.log*
+
+# Yarn Berry (v2+): se ignora la caché; se versionan la configuración y los plugins
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+.yarn-integrity
+
+# Bun (bun.lock se versiona)
+.bun/
+
+# Deno (deno.lock se versiona)
+.deno/
+deno_dir/
+
+# Los lockfiles SE VERSIONAN: package-lock.json, pnpm-lock.yaml, yarn.lock,
+# bun.lock y deno.lock. No los agregues aquí.
+
+# ─── Salida de compilación de TypeScript ─────────────────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+*.js.map
+*.d.ts.map
+# Si compilas sin "outDir", tsc deja .js y .d.ts junto a cada .ts.
+# Lo recomendado es activar "outDir": "./dist" en tsconfig.json.
+# Si no, descomenta estas líneas:
+# src/**/*.js
+# src/**/*.d.ts
+
+# ─── Bundlers y frameworks ───────────────────────────────────────────────
+# Vite / Vitest
+.vite/
+vite.config.*.timestamp-*
+vitest.config.*.timestamp-*
+# Parcel, Rollup, Webpack, Rspack
+.parcel-cache/
+.rollup.cache/
+.webpack/
+.rspack-cache/
+# Next.js, Nuxt, Astro, SvelteKit, React Router, Angular, Docusaurus
+.next/
+next-env.d.ts
+.nuxt/
+.output/
+.astro/
+.svelte-kit/
+.react-router/
+.angular/
+.docusaurus/
+storybook-static/
+# Despliegue: Vercel, Netlify, Cloudflare Workers, Serverless
+.vercel/
+.netlify/
+.wrangler/
+.serverless/
+
+# ─── Monorepos, linters y cachés de herramientas ─────────────────────────
+.turbo/
+.nx/cache/
+.nx/workspace-data/
+.moon/cache/
+.cache/
+.eslintcache
+.stylelintcache
+.prettiercache
+.swc/
+.tsimp/
+
+# ─── Pruebas y cobertura ─────────────────────────────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+junit.xml
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+cypress/videos/
+cypress/screenshots/
+
+# ─── Logs y diagnósticos ─────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+# Trazas del compilador (tsc --generateTrace)
+trace/
+
+# ─── Entorno y secretos ──────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ─── Temporales ──────────────────────────────────────────────────────────
+.node_repl_history
+.tmp/
+tmp/
+temp/
+*.tgz
+
+# ─── Editores e IDE ──────────────────────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.iml
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.history/
+.fleet/
+.zed/
+
+# ─── Sistema operativo ───────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─── Originales en C# (.NET 11) que se comparan aquí ─────────────────────
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userprefs
+TestResults/
+BenchmarkDotNet.Artifacts/
+*.nupkg
+*.snupkg
